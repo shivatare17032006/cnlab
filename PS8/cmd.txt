@@ -1,0 +1,185 @@
+# Practical: Dynamic Routing Deployment via Single-Area OSPFv2
+
+**Aim:** To configure and verify dynamic routing using Single-Area OSPFv2 in Cisco Packet Tracer.
+
+**Requirements:**
+- Cisco Packet Tracer
+- 3 Cisco 2911 Routers
+- 3 Cisco 2960 Switches
+- 3 PCs
+- Appropriate Ethernet cables
+
+**IP Addressing Scheme:**
+
+| Device | Interface | IP Address |
+|---|---|---|
+| R1 | G0/0 | 192.168.1.1 |
+| R1 | G0/1 | 10.0.12.1 |
+| R1 | G0/2 | 10.0.13.1 |
+| R2 | G0/0 | 192.168.2.1 |
+| R2 | G0/1 | 10.0.12.2 |
+| R2 | G0/2 | 10.0.23.1 |
+| R3 | G0/0 | 192.168.3.1 |
+| R3 | G0/1 | 10.0.13.2 |
+| R3 | G0/2 | 10.0.23.2 |
+
+Subnet masks:
+- LAN networks: 255.255.255.0
+- Router links: 255.255.255.252
+
+**PC Configuration:**
+
+| PC | IP Address | Default Gateway |
+|---|---|---|
+| PC0 | 192.168.1.2 | 192.168.1.1 |
+| PC1 | 192.168.2.2 | 192.168.2.1 |
+| PC2 | 192.168.3.2 | 192.168.3.1 |
+
+**Procedure:**
+
+**1. Create the topology**
+
+Place three routers, three switches and three PCs in Cisco Packet Tracer. Connect the routers in a triangle and connect each router to its respective switch and PC.
+
+**2. Configure Router R1**
+
+```bash
+enable
+configure terminal
+hostname R1
+
+interface g0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+interface g0/1
+ip address 10.0.12.1 255.255.255.252
+no shutdown
+exit
+
+interface g0/2
+ip address 10.0.13.1 255.255.255.252
+no shutdown
+exit
+
+router ospf 1
+router-id 1.1.1.1
+network 192.168.1.0 0.0.0.255 area 0
+network 10.0.12.0 0.0.0.3 area 0
+network 10.0.13.0 0.0.0.3 area 0
+end
+```
+
+**3. Configure Router R2**
+
+```bash
+enable
+configure terminal
+hostname R2
+
+interface g0/0
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+interface g0/1
+ip address 10.0.12.2 255.255.255.252
+no shutdown
+exit
+
+interface g0/2
+ip address 10.0.23.1 255.255.255.252
+no shutdown
+exit
+
+router ospf 1
+router-id 2.2.2.2
+network 192.168.2.0 0.0.0.255 area 0
+network 10.0.12.0 0.0.0.3 area 0
+network 10.0.23.0 0.0.0.3 area 0
+end
+```
+
+**4. Configure Router R3**
+
+```bash
+enable
+configure terminal
+hostname R3
+
+interface g0/0
+ip address 192.168.3.1 255.255.255.0
+no shutdown
+exit
+
+interface g0/1
+ip address 10.0.13.2 255.255.255.252
+no shutdown
+exit
+
+interface g0/2
+ip address 10.0.23.2 255.255.255.252
+no shutdown
+exit
+
+router ospf 1
+router-id 3.3.3.3
+network 192.168.3.0 0.0.0.255 area 0
+network 10.0.13.0 0.0.0.3 area 0
+network 10.0.23.0 0.0.0.3 area 0
+end
+```
+
+**5. Configure PCs**
+
+Open each PC → Desktop → IP Configuration. Enter its IP address, subnet mask and default gateway according to the addressing table.
+
+**6. Verify interface status**
+
+Execute on each router:
+
+```bash
+show ip interface brief
+```
+
+All connected and enabled interfaces should show `up/up`.
+
+**7. Verify OSPF neighbors**
+
+```bash
+show ip ospf neighbor
+```
+
+The routers should establish neighbor relationships. The state should reach `FULL`.
+
+**8. Verify the routing table**
+
+```bash
+show ip route
+```
+
+Routes learned through OSPF are marked with `O`. Check that remote LAN networks appear in the routing table.
+
+**9. Verify OSPF configuration**
+
+```bash
+show ip protocols
+```
+
+Check the OSPF process ID, router ID and advertised networks in Area 0.
+
+**10. Test connectivity**
+
+Open PC0 → Desktop → Command Prompt and execute:
+
+```bash
+ping 192.168.2.2
+ping 192.168.3.2
+```
+
+Successful replies indicate communication between different LANs through OSPF.
+
+**Result:** Single-Area OSPFv2 was successfully configured in Area 0. OSPF neighbor relationships, dynamic routing table entries and connectivity between different networks were verified.
+
+**Important:** The interface mapping above assumes the listed connections. If your topology uses different ports, configure the corresponding IP addresses on the actual connected interfaces.

@@ -1,0 +1,150 @@
+) DYNAMIC ROUTING DEPLOYMENT VIA RIP
+Cisco Packet Tracer Practical
+
+AIM:
+To configure Dynamic Routing using RIP version 2 and verify communication between different networks.
+
+REQUIREMENTS:
+Cisco Packet Tracer, 3 Cisco 2911 routers, 3 switches and 3 PCs.
+
+TOPOLOGY:
+PC0 — SW1 — R1 — R2 — R3 — SW3 — PC2
+(Each router is connected to its own LAN switch and PC. R1-R2 and R2-R3 are connected directly.)
+
+IP ADDRESSING:
+
+R1:
+G0/0 - 192.168.1.1 /24
+G0/1 - 10.0.12.1 /30
+PC0 - 192.168.1.2 /24
+Default Gateway - 192.168.1.1
+
+R2:
+G0/0 - 192.168.2.1 /24
+G0/1 - 10.0.12.2 /30
+G0/2 - 10.0.23.1 /30
+PC1 - 192.168.2.2 /24
+Default Gateway - 192.168.2.1
+
+R3:
+G0/0 - 192.168.3.1 /24
+G0/1 - 10.0.23.2 /30
+PC2 - 192.168.3.2 /24
+Default Gateway - 192.168.3.1
+
+SUBNET MASKS:
+LAN: 255.255.255.0
+Router links: 255.255.255.252
+
+STEP 1: CONFIGURE R1
+
+enable
+configure terminal
+hostname R1
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 10.0.12.1 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 192.168.1.0
+network 10.0.0.0
+end
+write memory
+
+STEP 2: CONFIGURE R2
+
+enable
+configure terminal
+hostname R2
+interface gigabitEthernet 0/0
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 10.0.12.2 255.255.255.252
+no shutdown
+exit
+interface gigabitEthernet 0/2
+ip address 10.0.23.1 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 192.168.2.0
+network 10.0.0.0
+end
+write memory
+
+STEP 3: CONFIGURE R3
+
+enable
+configure terminal
+hostname R3
+interface gigabitEthernet 0/0
+ip address 192.168.3.1 255.255.255.0
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 10.0.23.2 255.255.255.252
+no shutdown
+exit
+router rip
+version 2
+no auto-summary
+network 192.168.3.0
+network 10.0.0.0
+end
+write memory
+
+STEP 4: CONFIGURE PCs
+
+PC0:
+IP Address: 192.168.1.2
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.1.1
+
+PC1:
+IP Address: 192.168.2.2
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.2.1
+
+PC2:
+IP Address: 192.168.3.2
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.3.1
+
+STEP 5: VERIFY ROUTING
+
+On each router, run:
+
+show ip interface brief
+show ip protocols
+show ip route
+
+In the routing table, routes marked with R are learned through RIP.
+
+STEP 6: TEST CONNECTIVITY
+
+From PC0 Command Prompt:
+
+ping 192.168.2.2
+ping 192.168.3.2
+
+From PC2 Command Prompt:
+
+ping 192.168.1.2
+
+Successful replies confirm communication between the LANs.
+
+EXPECTED RESULT:
+RIP version 2 is configured on all three routers. Routers exchange routing information dynamically, learn remote network routes and enable communication between PCs on different networks.
+
+NOTE:
+The interface numbers and IP addresses above match the verified R1 and R2 outputs supplied for this topology. Configure R3 with the stated matching link address. If the actual cable uses a different R3 interface, configure that connected interface
