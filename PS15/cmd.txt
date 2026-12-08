@@ -1,0 +1,26 @@
+ipconfig
+ping <same-subnet-PC-IP>
+ping <different-subnet-PC-IP>
+show ip interface brief
+show ip route
+
+
+
+
+### **Theory: Implement Subnetting and Test IP Addressing Schemes**
+
+1. Subnetting is the process of dividing a large network into smaller networks called subnets.
+2. It helps in efficient utilization of IP addresses.
+3. It reduces network traffic and improves network performance.
+4. IPv4 addresses are 32 bits long.
+5. A subnet mask separates the network portion from the host portion of an IP address.
+6. CIDR notation represents the subnet mask using a prefix, such as `/24`.
+7. Each subnet has a network address, usable host addresses and a broadcast address.
+8. The number of usable hosts is generally calculated using \\(2^h - 2\\), where h is the number of host bits.
+9. In Cisco Packet Tracer, PCs and routers are configured with appropriate IP addresses and subnet masks.
+10. The default gateway is configured to enable communication between different subnets.
+11. The `ipconfig` command verifies the PC's IP configuration.
+12. The `ping` command tests connectivity between devices.
+13. The `show ip interface brief` command checks router interface addresses and status.
+14. The `show ip route` command displays the routing table.
+15. Successful ping responses confirm that IP addressing and network connectivity are working correctly.

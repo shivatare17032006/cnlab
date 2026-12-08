@@ -2,6 +2,21 @@
 
 **Aim:** To configure and verify dynamic routing using Single-Area OSPFv2 in Cisco Packet Tracer.
 
+
+enable
+show ip ospf neighbor
+show ip route ospf
+show ip ospf interface brief
+ping <destination-PC-IP>
+
+
+
+enable
+show ip protocols
+show ip route rip
+show ip route
+ping <destination-PC-IP>
+
 **Requirements:**
 - Cisco Packet Tracer
 - 3 Cisco 2911 Routers

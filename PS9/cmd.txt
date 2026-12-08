@@ -1,6 +1,18 @@
 ) DYNAMIC ROUTING DEPLOYMENT VIA RIP
 Cisco Packet Tracer Practical
 
+
+
+enable
+show ip protocols
+show ip route rip
+show ip route
+ping <destination-PC-IP>
+
+
+
+
+
 AIM:
 To configure Dynamic Routing using RIP version 2 and verify communication between different networks.
 
